@@ -1,0 +1,16 @@
+{
+  "name": "@jmjlabs/game-mandelbrot",
+  "version": "1.0.0",
+  "description": "Multi-threaded HTML5 Canvas Mandelbrot & Julia fractal rendering engine featuring Web Worker scanline parallelism, analytic cardioid/bulb rejection, smooth normalized coloring, and focal rubber-band zoom.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

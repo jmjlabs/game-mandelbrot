@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game-mandelbrot | @jmjlabs Parallel Complex-Plane Fractal Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>game-mandelbrot</h1>
+      </div>
+      <div class="controls">
+        <label class="control-group">
+          <span>Mode</span>
+          <select id="mode-select" aria-label="Fractal Mode">
+            <option value="mandelbrot" selected>Mandelbrot Set</option>
+            <option value="julia">Julia Set (Orbit Seed)</option>
+          </select>
+        </label>
+        <label class="control-group">
+          <span>Bookmark</span>
+          <select id="preset-select" aria-label="Coordinate Presets">
+            <option value="overview" selected>Full Overview</option>
+            <option value="seahorse">Seahorse Valley</option>
+            <option value="elephant">Elephant Valley</option>
+            <option value="spiral">Double Spiral</option>
+            <option value="minibrot">Satellite Minibrot</option>
+          </select>
+        </label>
+        <label class="control-group">
+          <span>Palette</span>
+          <select id="palette-select" aria-label="Color Palette">
+            <option value="emerald" selected>Editorial Emerald</option>
+            <option value="monochrome">Paper &amp; Charcoal</option>
+            <option value="copper">Thermal Copper</option>
+            <option value="deepsea">Abyssal Cyan</option>
+          </select>
+        </label>
+        <label class="control-group">
+          <span>Max Iter</span>
+          <select id="iter-select" aria-label="Max Iterations">
+            <option value="150">150</option>
+            <option value="300" selected>300</option>
+            <option value="750">750</option>
+            <option value="1500">1500</option>
+            <option value="3000">3000</option>
+          </select>
+        </label>
+        <button id="export-btn" type="button" class="btn">Export PNG</button>
+        <button id="reset-btn" type="button" class="btn btn-primary">Reset View</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap" id="stage-wrap">
+      <canvas id="fractal-canvas" width="960" height="600" aria-label="Complex Plane Fractal Canvas"></canvas>
+      <canvas id="overlay-canvas" width="960" height="600" aria-hidden="true"></canvas>
+    </section>
+
+    <footer class="statusbar">
+      <div class="keyhints">
+        <span><strong>Scroll / Click:</strong> Focal Zoom In (Right-Click: Out)</span>
+        <span><strong>Shift + Drag:</strong> Box Zoom</span>
+        <span><strong>Drag / Arrows:</strong> Pan Plane</span>
+        <span><strong>J:</strong> Sample Julia Seed at Cursor</span>
+      </div>
+      <div class="telemetry" id="telemetry">Re: -0.750000 | Im: 0.000000 | Zoom: 1.00x</div>
+    </footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
